@@ -97,7 +97,7 @@ export async function render(view, ctx) {
         <button class="btn btn-sm btn-ghost" id="print">Print</button>
         ${ctx.user.role === 'admin' ? `<button class="btn btn-sm btn-danger" id="del">${icon('trash', 16)} Delete</button>` : ''}
       </div></div>
-    ${legacy ? alertBox('info', '<p>This record was produced by an earlier version of SentinelArc. Score breakdown, model details and threat intel are unavailable — rescan the file for a full report.</p>') : ''}
+    ${legacy ? alertBox('info', '<p>This record was produced by an earlier version of TrojanScan-AI. Score breakdown, model details and threat intel are unavailable — rescan the file for a full report.</p>') : ''}
     <div class="card verdict-card v-border-${esc(r.prediction)}" style="margin-top:${legacy ? 16 : 0}px">
       ${gauge(r.risk_score, color)}
       <div>
@@ -152,8 +152,8 @@ export async function render(view, ctx) {
   ], r.details.sections || []);
 
   const wrap = fn => async e => { const b = e.currentTarget; b.disabled = true; try { await fn(); } catch (err) { toast(err.message, 'error'); } b.disabled = false; };
-  view.querySelector('#pdf').addEventListener('click', wrap(() => download(`/scans/${r.id}/report.pdf`, `sentinelarc-report-${r.id}.pdf`)));
-  view.querySelector('#json').addEventListener('click', wrap(() => download(`/scans/${r.id}/report.json`, `sentinelarc-report-${r.id}.json`)));
+  view.querySelector('#pdf').addEventListener('click', wrap(() => download(`/scans/${r.id}/report.pdf`, `trojanscan-ai-report-${r.id}.pdf`)));
+  view.querySelector('#json').addEventListener('click', wrap(() => download(`/scans/${r.id}/report.json`, `trojanscan-ai-report-${r.id}.json`)));
   view.querySelector('#print').addEventListener('click', () => window.print());
   view.querySelector('#del')?.addEventListener('click', wrap(async () => {
     if (!confirm(`Delete scan #${r.id} (${r.filename}) permanently?`)) return;

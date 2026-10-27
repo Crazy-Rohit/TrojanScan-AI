@@ -188,7 +188,7 @@ def edit_user(user_id):
 
 
 def _log(event, user=None):
-    logging.getLogger("sentinelarc").info(event, extra={"event": event, "user": user})
+    logging.getLogger("trojanscan").info(event, extra={"event": event, "user": user})
 
 
 def init_auth(app):

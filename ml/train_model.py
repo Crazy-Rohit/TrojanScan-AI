@@ -1,4 +1,4 @@
-"""Train and evaluate the SentinelArc classifier (training only - inference lives in backend/ml_inference.py).
+"""Train and evaluate the TrojanScan-AI classifier (training only - inference lives in backend/ml_inference.py).
 
 Run:  python ml/train_model.py                 (uses ml/dataset.csv + ml/dataset.meta.json)
       python ml/train_model.py --dataset my.csv --meta my.meta.json

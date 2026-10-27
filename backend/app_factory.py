@@ -26,7 +26,7 @@ def create_app(overrides=None):
     os.makedirs(app.config["UPLOAD_DIR"], exist_ok=True)
     with app.app_context():
         version = database.init_db()
-    app.extensions["sentinelarc_model"] = ModelService(app.config["MODEL_PATH"], app.config["MODEL_CARD_PATH"])
+    app.extensions["trojanscan_model"] = ModelService(app.config["MODEL_PATH"], app.config["MODEL_CARD_PATH"])
     init_auth(app)
     app.register_blueprint(api)
 
@@ -57,6 +57,6 @@ def create_app(overrides=None):
         logger.exception("unhandled error")
         return error_response("Internal server error", 500, "internal_error")
 
-    status = app.extensions["sentinelarc_model"].load()
+    status = app.extensions["trojanscan_model"].load()
     logger.info("startup", extra={"event": "startup", "status": f"db schema v{version}, model {status['status']}"})
     return app

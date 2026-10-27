@@ -23,7 +23,7 @@ def test_security_headers(client):
 
 def test_frontend_served(client):
     r = client.get("/")
-    assert r.status_code == 200 and b"SentinelArc" in r.data
+    assert r.status_code == 200 and b"TrojanScan-AI" in r.data
     assert client.get("/static/js/app.js").status_code == 200
 
 
@@ -167,7 +167,7 @@ def test_stats_insights_model_config(admin_client):
     m = admin_client.get("/api/model").get_json()
     assert m["status"]["status"] == "ready" and m["card"]["metrics"]["accuracy"] > 0.5
     c = admin_client.get("/api/config").get_json()
-    assert c["app"] == "SentinelArc" and "exe" in c["supported"]["pe"] and "VT_API_KEY" not in str(c)
+    assert c["app"] == "TrojanScan-AI" and "exe" in c["supported"]["pe"] and "VT_API_KEY" not in str(c)
 
 
 def test_viewer_cannot_scan_or_delete(make_app):

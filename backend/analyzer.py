@@ -19,7 +19,7 @@ from backend.security import ApiError
 AnalysisError = ApiError
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_BYTES = 20 * 1024 * 1024  # default; the effective limit is MAX_UPLOAD_BYTES in the app config
-log = logging.getLogger("sentinelarc")
+log = logging.getLogger("trojanscan")
 _slots = threading.BoundedSemaphore(2)
 
 METHODOLOGY = ("Files are read as bytes and never executed. The file signature (magic bytes) selects the analysis "
@@ -72,7 +72,7 @@ def _trim_details(d):
 
 def analyze_upload(file_storage, cfg=None, model_service=None):
     cfg = cfg or current_app.config
-    model_service = model_service or current_app.extensions["sentinelarc_model"]
+    model_service = model_service or current_app.extensions["trojanscan_model"]
     name, ext = fv.validate_name(file_storage.filename)
     if not _slots.acquire(timeout=cfg["ANALYSIS_TIMEOUT_SECONDS"]):
         raise ApiError("Scanner is busy; please retry shortly.", 503, "busy")

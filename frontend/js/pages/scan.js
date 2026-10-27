@@ -76,7 +76,7 @@ export async function render(view, ctx) {
       const buf = await f.arrayBuffer();
       sig = detect(new Uint8Array(buf, 0, Math.min(buf.byteLength, 8192)));
       hash = await sha256(buf);
-      if (!sig.ok) problems.push(`Content looks like “${sig.label}”, which SentinelArc cannot analyse yet.`);
+      if (!sig.ok) problems.push(`Content looks like “${sig.label}”, which TrojanScan-AI cannot analyse yet.`);
     }
     if (file !== f || !ctx.alive()) return;
     fileCard.innerHTML = `

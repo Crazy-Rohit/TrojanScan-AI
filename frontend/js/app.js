@@ -1,4 +1,4 @@
-// SentinelArc single-page app: hash router, auth state, navigation and theme.
+// TrojanScan-AI single-page app: hash router, auth state, navigation and theme.
 import { api, onUnauthorized } from './api.js';
 import { $, esc, icon, toast, loading, errorState, alertBox } from './ui.js';
 import * as landing from './pages/landing.js';
@@ -83,7 +83,7 @@ async function route() {
 
   const chrome = r.chrome !== false;
   $('#sidebar').hidden = !chrome; $('#topbar').hidden = !chrome;
-  document.title = `${r.title} · SentinelArc`;
+  document.title = `${r.title} · TrojanScan-AI`;
   $('#pageTitle').textContent = r.title;
   if (chrome) drawNav(r.nav || key);
 

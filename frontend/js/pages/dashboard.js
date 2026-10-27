@@ -21,7 +21,7 @@ export async function render(view, ctx) {
     const m = s.model || {};
     view.innerHTML = `
       <div class="page-intro"><div><h2>Welcome, ${esc(ctx.user.username)}</h2>
-        <p>Security posture of software assessed by SentinelArc. All figures come from stored scan records.</p></div>
+        <p>Security posture of software assessed by TrojanScan-AI. All figures come from stored scan records.</p></div>
         ${canScan ? `<a class="btn btn-primary" href="#/scan">${icon('upload')} Scan a file</a>` : ''}</div>
       ${m.status !== 'ready' ? alertBox('warn', `<p><b>ML model ${esc(m.status || 'unavailable')}.</b> Scans continue with heuristic analysis only. See <a href="#/model">Model Performance</a>.</p>`)
         : m.synthetic ? alertBox('info', '<p>The bundled ML model is trained on <b>synthetic demonstration data</b>. Its contribution is shown separately in every result and cannot by itself produce a “Likely Malicious” verdict.</p>') : ''}

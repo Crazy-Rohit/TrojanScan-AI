@@ -40,7 +40,7 @@ export async function render(view, ctx) {
     const b = e.target.closest('[data-dl]');
     if (!b) return;
     b.disabled = true;
-    try { await download(`/scans/${b.dataset.id}/report.${b.dataset.dl}`, `sentinelarc-report-${b.dataset.id}.${b.dataset.dl}`); toast('Report downloaded', 'success'); }
+    try { await download(`/scans/${b.dataset.id}/report.${b.dataset.dl}`, `trojanscan-ai-report-${b.dataset.id}.${b.dataset.dl}`); toast('Report downloaded', 'success'); }
     catch (err) { toast(err.message, 'error'); }
     b.disabled = false;
   });
@@ -49,7 +49,7 @@ export async function render(view, ctx) {
   form.addEventListener('reset', () => setTimeout(load));
   view.querySelector('#csv').addEventListener('click', async e => {
     const b = e.currentTarget; b.disabled = true;
-    try { await download('/scans/export.csv?' + readFilters(form), 'sentinelarc-history.csv'); toast('CSV exported', 'success'); }
+    try { await download('/scans/export.csv?' + readFilters(form), 'trojanscan-ai-history.csv'); toast('CSV exported', 'success'); }
     catch (err) { toast(err.message, 'error'); }
     b.disabled = false;
   });

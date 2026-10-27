@@ -55,7 +55,7 @@ export async function render(view, ctx) {
   form.addEventListener('reset', () => setTimeout(() => { offset = 0; load(); }));
   view.querySelector('#csv').addEventListener('click', async e => {
     const b = e.currentTarget; b.disabled = true;
-    try { await download('/scans/export.csv?' + readFilters(form), 'sentinelarc-history.csv'); toast('CSV exported (max 500 rows)', 'success'); }
+    try { await download('/scans/export.csv?' + readFilters(form), 'trojanscan-ai-history.csv'); toast('CSV exported (max 500 rows)', 'success'); }
     catch (err) { toast(err.message, 'error'); }
     b.disabled = false;
   });

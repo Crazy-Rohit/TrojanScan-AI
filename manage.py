@@ -10,7 +10,7 @@ from backend.app_factory import create_app
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="SentinelArc management commands")
+    ap = argparse.ArgumentParser(description="TrojanScan-AI management commands")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init-db")
     cu = sub.add_parser("create-user")
@@ -36,7 +36,7 @@ def main(argv=None):
                 sys.exit(e.message)
             print(f"Created user #{uid} '{args.username}' with role {args.role}")
         elif args.cmd == "model-status":
-            service = app.extensions["sentinelarc_model"]
+            service = app.extensions["trojanscan_model"]
             status = service.load()
             print(f"Status : {status['status']} - {status['message']}")
             if status["status"] == "ready":

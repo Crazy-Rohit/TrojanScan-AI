@@ -181,7 +181,7 @@ def normalize_legacy_report(rep):
     rep["schema"] = 1
     rep["indicators"] = [i if isinstance(i, dict) else
                          {"code": "legacy", "title": str(i), "category": "Legacy finding", "severity": "info",
-                          "weight": 0, "description": "Recorded by an earlier version of SentinelArc."}
+                          "weight": 0, "description": "Recorded by an earlier version of TrojanScan-AI."}
                          for i in rep.get("indicators", [])]
     rep.setdefault("verdict", {"SAFE": "Likely Safe", "SUSPICIOUS": "Suspicious",
                                "MALICIOUS": "Likely Malicious"}.get(rep.get("prediction"), rep.get("prediction")))

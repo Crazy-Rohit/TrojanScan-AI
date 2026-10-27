@@ -12,7 +12,7 @@ from backend.app_factory import create_app  # noqa: E402
 from backend.security import limiter  # noqa: E402
 from ml import train_model  # noqa: E402
 
-CSRF = {"X-Requested-With": "SentinelArc"}
+CSRF = {"X-Requested-With": "TrojanScan-AI"}
 ADMIN = {"username": "admin.user", "password": "Adm1n-Password!"}
 
 

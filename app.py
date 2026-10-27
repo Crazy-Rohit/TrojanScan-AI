@@ -1,4 +1,4 @@
-"""SentinelArc entry point. Run: python app.py  ->  http://127.0.0.1:5000"""
+"""TrojanScan-AI entry point. Run: python app.py  ->  http://127.0.0.1:5000"""
 from backend.app_factory import create_app
 
 app = create_app()

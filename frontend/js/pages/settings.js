@@ -57,7 +57,7 @@ export async function render(view, ctx) {
             <dt>Self-registration</dt><dd>${yes(cfg.registration_open)}</dd>
             <dt>PDF reports</dt><dd>${cfg.pdf_reports ? 'Available' : 'Unavailable (install reportlab)'}</dd>
           </dl><p class="small faint" style="margin-top:10px">Configuration is read from environment variables / <code>.env</code> (see <code>.env.example</code>). Secrets are never shown here.</p></div>
-        <div class="card"><h3 class="section-title">${icon('book')}How to use SentinelArc</h3><ol class="clean small">
+        <div class="card"><h3 class="section-title">${icon('book')}How to use TrojanScan-AI</h3><ol class="clean small">
           <li>Open <a href="#/scan">Scan File</a> and drop a Windows executable or script (max ${cfg.max_upload_mb} MB).</li>
           <li>Check the name, size, detected type and SHA-256, then press <b>Analyse file</b>.</li>
           <li>Read the verdict together with its reasons, indicators and limitations on the result page.</li>
@@ -68,7 +68,7 @@ export async function render(view, ctx) {
           <li><span class="badge v-SUSPICIOUS">Suspicious</span> concerning or uncertain evidence — needs analyst review.</li>
           <li><span class="badge v-MALICIOUS">Likely Malicious</span> strong evidence or confirmed threat intelligence.</li></ul></div>
         <div class="card"><h3 class="section-title">${icon('shield')}Power-sector responsible use</h3><ul class="clean small">
-          <li>Never connect SentinelArc to live SCADA, HES, MDMS or billing production systems.</li>
+          <li>Never connect TrojanScan-AI to live SCADA, HES, MDMS or billing production systems.</li>
           <li>Uploaded files are never executed; do not use this tool to run or modify operational equipment.</li>
           <li>Results are laboratory analysis, not production certification. Combine with isolated testing and qualified security review before deployment.</li>
           <li>Do not send confidential vendor software to third-party services. External lookups (if enabled) send only file hashes.</li>
@@ -76,7 +76,7 @@ export async function render(view, ctx) {
       </div>
     </div>
     <div class="card" style="margin-top:16px"><h3 class="section-title">${icon('grid')}REST API reference</h3>
-      <p class="small muted">All endpoints except <code>/api/health</code> require a signed-in session. State-changing requests must send the header <code>X-Requested-With: SentinelArc</code>. Errors are JSON: <code>{"error": "...", "code": "...", "request_id": "..."}</code>.</p>
+      <p class="small muted">All endpoints except <code>/api/health</code> require a signed-in session. State-changing requests must send the header <code>X-Requested-With: TrojanScan-AI</code>. Errors are JSON: <code>{"error": "...", "code": "...", "request_id": "..."}</code>.</p>
       <div id="apiDocs"></div></div>
     <div class="card" style="margin-top:16px"><h3 class="section-title">${icon('alert')}Troubleshooting</h3><ul class="clean small">
       <li><b>“ML model unavailable / incompatible”</b> — run <code>python ml/train_model.py</code> inside the virtual environment, then restart.</li>

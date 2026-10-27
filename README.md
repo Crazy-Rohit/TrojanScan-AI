@@ -1,10 +1,10 @@
-# SentinelArc — AI-Powered Malware Detection for Critical Power Infrastructure
+# TrojanScan-AI — AI-Powered Malware Detection for Critical Power Infrastructure
 
 **Intelligent Malware Detection. Stronger Power Infrastructure.**
 
-SentinelArc is a defensive **static-analysis** web application for checking software used in the power sector (SCADA tools, HES/MDMS agents, billing utilities, maintenance scripts) before it is deployed. A file is uploaded, inspected without ever being executed, scored by a layered rule engine plus a calibrated machine-learning model, and returned as an explainable report with a 0–100 risk score and one of three verdicts: **Likely Safe**, **Suspicious** or **Likely Malicious**.
+TrojanScan-AI is a defensive **static-analysis** web application for checking software used in the power sector (SCADA tools, HES/MDMS agents, billing utilities, maintenance scripts) before it is deployed. A file is uploaded, inspected without ever being executed, scored by a layered rule engine plus a calibrated machine-learning model, and returned as an explainable report with a 0–100 risk score and one of three verdicts: **Likely Safe**, **Suspicious** or **Likely Malicious**.
 
-> SentinelArc is a decision-support tool for analysts. It cannot guarantee detection of new (zero-day) malware, and its verdicts are not a certification that software is safe. Do not connect it to live SCADA, HES, MDMS or billing production systems.
+> TrojanScan-AI is a decision-support tool for analysts. It cannot guarantee detection of new (zero-day) malware, and its verdicts are not a certification that software is safe. Do not connect it to live SCADA, HES, MDMS or billing production systems.
 
 ---
 
@@ -58,7 +58,7 @@ database.py (SQLite + migrations) ── reports.py (PDF / JSON / CSV)
 
 ### Project structure
 ```
-SentinelArc/
+TrojanScan-AI/
 ├── app.py                    # entry point: python app.py
 ├── manage.py                 # CLI: init-db, create-user, model-status
 ├── requirements.txt / requirements-dev.txt / pyproject.toml / .env.example
@@ -94,7 +94,7 @@ python app.py
 
 Open <http://127.0.0.1:5000>, click **Create account** – the first account becomes the administrator – and scan a file.
 
-In VS Code, select the interpreter `.venv\Scripts\python.exe` (*Python: Select Interpreter*) and use the **Run and Debug** panel: *SentinelArc: run server*, *run tests* or *retrain model*.
+In VS Code, select the interpreter `.venv\Scripts\python.exe` (*Python: Select Interpreter*) and use the **Run and Debug** panel: *TrojanScan-AI: run server*, *run tests* or *retrain model*.
 
 Useful commands:
 ```powershell
@@ -151,7 +151,7 @@ The full rule catalogue is visible in the UI (**Threat Insights**) and via `GET 
 - To use real data: build a CSV with the 11 columns in `ml/feature_extraction.FEATURES` plus `label` (`SAFE`/`SUSPICIOUS`/`MALICIOUS`) by running `extract_features()` over an authorised, labelled corpus, update `dataset.meta.json` (set `"synthetic": false`), then run `python -m ml.train_model --dataset your.csv --meta your.meta.json`.
 
 ## API reference
-All endpoints are under `/api` and return JSON. Errors look like `{"error": "...", "code": "...", "request_id": "..."}`. Everything except `/api/health` requires a session; state-changing requests (POST/PATCH/DELETE) must send the header `X-Requested-With: SentinelArc`.
+All endpoints are under `/api` and return JSON. Errors look like `{"error": "...", "code": "...", "request_id": "..."}`. Everything except `/api/health` requires a session; state-changing requests (POST/PATCH/DELETE) must send the header `X-Requested-With: TrojanScan-AI`.
 
 | Method | Path | Role | Purpose |
 |---|---|---|---|
@@ -176,7 +176,7 @@ Status codes: 400 invalid input, 401 not logged in, 403 forbidden/CSRF, 404 not 
 
 Example with `curl.exe` in PowerShell:
 ```powershell
-$h = "X-Requested-With: SentinelArc"
+$h = "X-Requested-With: TrojanScan-AI"
 curl.exe -c jar.txt -H $h -H "Content-Type: application/json" -d '{\"username\":\"ops.lead\",\"password\":\"Long-Password-1\"}' http://127.0.0.1:5000/api/auth/login
 curl.exe -b jar.txt -H $h -F "file=@C:\path\to\tool.exe" http://127.0.0.1:5000/api/scan
 curl.exe -b jar.txt "http://127.0.0.1:5000/api/scans?label=MALICIOUS&sort=risk_score&order=desc"
@@ -191,7 +191,7 @@ python -m pytest
 
 ## Security and responsible use
 - Uploaded files are **never executed**; they are parsed as bytes in a separate process, stored under a random name in `instance/uploads` (not web-accessible) and deleted after analysis.
-- Run SentinelArc on an isolated analyst workstation or VM, never on operational OT/SCADA hosts. Do not point it at live SCADA, HES, MDMS or billing systems.
+- Run TrojanScan-AI on an isolated analyst workstation or VM, never on operational OT/SCADA hosts. Do not point it at live SCADA, HES, MDMS or billing systems.
 - Threat intel sends **only the SHA-256 hash** and only when `INTEL_VT_ENABLED=true`. Never upload confidential power-sector software to third-party services without explicit authorisation.
 - Secrets live in environment variables / `.env` (git-ignored). Logs contain no secrets, file contents or internal paths.
 - Antivirus software may quarantine samples while they are being analysed; use a dedicated, approved analysis folder if your policy allows.

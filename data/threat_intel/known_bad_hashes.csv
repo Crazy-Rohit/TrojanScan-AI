@@ -1,4 +1,4 @@
-# SentinelArc local hash blocklist (offline threat intelligence).
+# TrojanScan-AI local hash blocklist (offline threat intelligence).
 # Add SHA-256 hashes of files CONFIRMED malicious by an authorised source (vendor advisory, CERT-In,
 # your SOC, MalwareBazaar exports you are licensed to use). A match marks the file Likely Malicious.
 # Lines starting with # are ignored. Keep the header row below.

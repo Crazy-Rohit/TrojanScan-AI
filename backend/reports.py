@@ -9,7 +9,7 @@ REPORT_NOTICE = ("Laboratory analysis aid - not a production certification. Stat
 
 
 def json_report(report, generated_by):
-    return {"report_type": "SentinelArc scan report", "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    return {"report_type": "TrojanScan-AI scan report", "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "generated_by": generated_by, "notice": REPORT_NOTICE, "scan": report}
 
 
@@ -77,7 +77,7 @@ def pdf_report(report, generated_by):
     scores = report.get("scores", {})
     hashes = report.get("hashes", {})
     story = [
-        Paragraph("SentinelArc - Malware Analysis Report", h1),
+        Paragraph("TrojanScan-AI - Malware Analysis Report", h1),
         p("Intelligent Malware Detection. Stronger Power Infrastructure.", small),
         Spacer(1, 6),
         Paragraph(f'<font color="{verdict_color}" size="14"><b>{escape(str(report.get("verdict")))}</b></font>'
@@ -129,13 +129,13 @@ def pdf_report(report, generated_by):
         canvas.saveState()
         canvas.setFont("Helvetica", 7)
         canvas.setFillColor(colors.HexColor("#64748b"))
-        canvas.drawString(15 * mm, 10 * mm, "SentinelArc - laboratory analysis, not production certification")
+        canvas.drawString(15 * mm, 10 * mm, "TrojanScan-AI - laboratory analysis, not production certification")
         canvas.drawRightString(195 * mm, 10 * mm, f"Page {doc.page}")
         canvas.restoreState()
 
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=15 * mm,
-                            bottomMargin=18 * mm, title=f"SentinelArc report #{report.get('id')}",
-                            author="SentinelArc")
+                            bottomMargin=18 * mm, title=f"TrojanScan-AI report #{report.get('id')}",
+                            author="TrojanScan-AI")
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buf.getvalue()

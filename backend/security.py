@@ -7,7 +7,7 @@ from functools import wraps
 from flask import current_app, g, jsonify, request, session
 
 CSRF_HEADER = "X-Requested-With"
-CSRF_VALUE = "SentinelArc"
+CSRF_VALUE = "TrojanScan-AI"
 
 
 class ApiError(Exception):

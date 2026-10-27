@@ -3,7 +3,7 @@ import { esc, icon, toast, alertBox } from '../ui.js';
 
 function shell(title, sub, body) {
   return `<div class="auth-wrap"><div class="card auth-card">
-    <a class="brand" href="#/"><span class="brand-logo" aria-hidden="true"></span><span><strong>Sentinel</strong><em>Arc</em><small>Intelligent Malware Detection</small></span></a>
+    <a class="brand" href="#/"><span class="brand-logo" aria-hidden="true"></span><span><strong>TrojanScan</strong><em>-AI</em><small>Intelligent Malware Detection</small></span></a>
     <h2 class="center">${esc(title)}</h2><p class="muted center small">${esc(sub)}</p>${body}</div></div>`;
 }
 
@@ -43,7 +43,7 @@ export const login = {
         <button class="btn btn-primary" type="submit" style="width:100%;margin-top:6px">Sign in</button>
       </form>
       <p class="center small muted" style="margin-top:14px">${reg ? `No account? <a href="#/register">${ctx.me.first_user ? 'Set up the administrator account' : 'Create one'}</a>` : 'Accounts are created by an administrator.'}</p>
-      <p class="center small"><a href="#/">${icon('shield', 14)} About SentinelArc</a></p>`);
+      <p class="center small"><a href="#/">${icon('shield', 14)} About TrojanScan-AI</a></p>`);
     bindForm(view, '/auth/login', ctx, fd => {
       const username = fd.get('username').trim(); const password = fd.get('password');
       return !username || !password ? { error: 'Enter your username and password.' } : { username, password };

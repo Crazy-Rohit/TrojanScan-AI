@@ -14,7 +14,7 @@ export async function render(view, { user, me, navigate }) {
   view.innerHTML = `
   <div class="landing">
     <div class="landing-nav">
-      <a class="brand" href="#/"><span class="brand-logo" aria-hidden="true"></span><span><strong>Sentinel</strong><em>Arc</em><small>Critical power infrastructure</small></span></a>
+      <a class="brand" href="#/"><span class="brand-logo" aria-hidden="true"></span><span><strong>TrojanScan</strong><em>-AI</em><small>Critical power infrastructure</small></span></a>
       <div class="actions">
         <button class="icon-btn" id="landTheme" aria-label="Toggle theme">${icon('sun')}</button>
         ${user ? `<a class="btn btn-primary" href="#/dashboard">Open dashboard</a>`
@@ -25,7 +25,7 @@ export async function render(view, { user, me, navigate }) {
       <div>
         <div class="pill-row"><span class="tag">SCADA</span><span class="tag">Head End Systems</span><span class="tag">MDMS</span><span class="tag">Billing software</span></div>
         <h1>AI-Powered Malware Detection for <span>Critical Power Infrastructure</span></h1>
-        <p class="lead">Intelligent Malware Detection. Stronger Power Infrastructure. SentinelArc helps security analysts and authorised utility IT teams assess Windows executables and scripts for Trojan and malware indicators <b>before</b> they reach operational systems.</p>
+        <p class="lead">Intelligent Malware Detection. Stronger Power Infrastructure. TrojanScan-AI helps security analysts and authorised utility IT teams assess Windows executables and scripts for Trojan and malware indicators <b>before</b> they reach operational systems.</p>
         <div class="actions">
           ${user ? `<a class="btn btn-primary btn-lg" href="#/scan">${icon('upload')} Scan a file</a>`
                  : `<a class="btn btn-primary btn-lg" href="#/${regOpen && me.first_user ? 'register' : 'login'}">${icon('bolt')} Get started</a>`}
@@ -46,7 +46,7 @@ export async function render(view, { user, me, navigate }) {
         <div><h4>4 · Report</h4><p class="small muted">Verdict, reasons, evidence, recommendations and limitations — stored in history and exportable.</p></div>
       </div>
     </section>
-    <section class="alert alert-warn" style="margin-top:24px">${icon('alert')}<div><p><b>Responsible use.</b> SentinelArc is a laboratory analysis aid. It never connects to live SCADA, HES, MDMS or billing systems, never executes uploaded files, and does not certify software for production. A clean result does not guarantee safety and no static tool can promise zero-day detection — always combine it with isolated testing and qualified security review.</p></div></section>
+    <section class="alert alert-warn" style="margin-top:24px">${icon('alert')}<div><p><b>Responsible use.</b> TrojanScan-AI is a laboratory analysis aid. It never connects to live SCADA, HES, MDMS or billing systems, never executes uploaded files, and does not certify software for production. A clean result does not guarantee safety and no static tool can promise zero-day detection — always combine it with isolated testing and qualified security review.</p></div></section>
   </div>`;
   view.querySelector('#landTheme').addEventListener('click', () => document.getElementById('themeBtn').click());
   view.querySelector('a[href="#how"]').addEventListener('click', e => { e.preventDefault(); view.querySelector('#how').scrollIntoView({ behavior: 'smooth' }); });

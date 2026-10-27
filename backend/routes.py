@@ -14,7 +14,7 @@ from backend.security import ApiError, rate_limit
 from backend.static_analysis import rules_catalog
 
 api = Blueprint("api", __name__, url_prefix="/api")
-log = logging.getLogger("sentinelarc")
+log = logging.getLogger("trojanscan")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -50,7 +50,7 @@ def _scan_or_404(scan_id):
 
 @api.get("/health")
 def health():
-    model = current_app.extensions["sentinelarc_model"].load()
+    model = current_app.extensions["trojanscan_model"].load()
     try:
         db.ping()
         db_ok = True
@@ -122,7 +122,7 @@ def scan_delete(scan_id):
 @login_required
 def report_json(scan_id):
     resp = jsonify(reports.json_report(_scan_or_404(scan_id), current_user()["username"]))
-    resp.headers["Content-Disposition"] = f'attachment; filename="sentinelarc-report-{scan_id}.json"'
+    resp.headers["Content-Disposition"] = f'attachment; filename="trojanscan-ai-report-{scan_id}.json"'
     return resp
 
 
@@ -133,7 +133,7 @@ def report_pdf(scan_id):
     if not reports.pdf_available():
         raise ApiError("PDF export needs the 'reportlab' package (pip install reportlab)", 501, "pdf_unavailable")
     return Response(reports.pdf_report(report, current_user()["username"]), mimetype="application/pdf",
-                    headers={"Content-Disposition": f'attachment; filename="sentinelarc-report-{scan_id}.pdf"'})
+                    headers={"Content-Disposition": f'attachment; filename="trojanscan-ai-report-{scan_id}.pdf"'})
 
 
 @api.get("/scans/export.csv")
@@ -141,14 +141,14 @@ def report_pdf(scan_id):
 def export_csv():
     rows, _ = db.search_scans(**_filters(), limit=500)
     return Response(reports.csv_export(rows), mimetype="text/csv",
-                    headers={"Content-Disposition": 'attachment; filename="sentinelarc-history.csv"'})
+                    headers={"Content-Disposition": 'attachment; filename="trojanscan-ai-history.csv"'})
 
 
 @api.get("/stats")
 @login_required
 def stats():
     data = db.get_stats(days=_int_arg("days", 30, 1, 365))
-    model = current_app.extensions["sentinelarc_model"]
+    model = current_app.extensions["trojanscan_model"]
     status = model.load()
     data["model"] = {"status": status["status"], "version": status.get("version"),
                      "synthetic": status.get("synthetic_training_data"),
@@ -166,7 +166,7 @@ def insights():
 @api.get("/model")
 @login_required
 def model_info():
-    service = current_app.extensions["sentinelarc_model"]
+    service = current_app.extensions["trojanscan_model"]
     status = service.load()
     card = service.card if status["status"] == "ready" else {}
     return jsonify(status=status, card=card,

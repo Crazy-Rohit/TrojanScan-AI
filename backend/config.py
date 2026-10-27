@@ -5,7 +5,7 @@ import secrets
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-APP_NAME = "SentinelArc"
+APP_NAME = "TrojanScan-AI"
 APP_TAGLINE = "Intelligent Malware Detection. Stronger Power Infrastructure."
 APP_VERSION = "2.0.0"
 
@@ -70,9 +70,9 @@ def _database_path():
     explicit = os.environ.get("DATABASE_PATH")
     if explicit:
         return _path("DATABASE_PATH", explicit)
-    preferred = os.path.join(ROOT, "database", "sentinelarc.db")
+    preferred = os.path.join(ROOT, "database", "trojanscan.db")
     # Keep an existing database from an earlier name so scan records are preserved.
-    for older in ("trojanscan.db", "powerguard.db"):
+    for older in ("sentinelarc.db", "powerguard.db"):
         path = os.path.join(ROOT, "database", older)
         if os.path.exists(path) and not os.path.exists(preferred):
             return path

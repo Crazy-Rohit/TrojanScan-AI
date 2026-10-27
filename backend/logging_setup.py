@@ -36,7 +36,7 @@ def setup_logging(app):
         fh = logging.FileHandler(app.config["LOG_FILE"], encoding="utf-8")
         fh.setFormatter(JsonFormatter())
         handlers.append(fh)
-    logger = logging.getLogger("sentinelarc")
+    logger = logging.getLogger("trojanscan")
     logger.handlers = handlers
     logger.setLevel(app.config.get("LOG_LEVEL", "INFO"))
     logger.propagate = False

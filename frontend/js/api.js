@@ -1,5 +1,5 @@
-// Thin client for the SentinelArc REST API. Every state-changing request carries the CSRF header.
-const CSRF = { 'X-Requested-With': 'SentinelArc' };
+// Thin client for the TrojanScan-AI REST API. Every state-changing request carries the CSRF header.
+const CSRF = { 'X-Requested-With': 'TrojanScan-AI' };
 let unauthorizedHandler = () => {};
 
 export class ApiError extends Error {
@@ -17,7 +17,7 @@ async function request(path, { method = 'GET', body, form } = {}) {
   try {
     res = await fetch('/api' + path, { method, headers, body: payload, credentials: 'same-origin' });
   } catch {
-    throw new ApiError('Cannot reach the SentinelArc server. Check that it is running.', 0, 'network');
+    throw new ApiError('Cannot reach the TrojanScan-AI server. Check that it is running.', 0, 'network');
   }
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
@@ -51,7 +51,7 @@ export function uploadScan(file, onProgress) {
     const form = new FormData();
     form.append('file', file);
     xhr.open('POST', '/api/scan');
-    xhr.setRequestHeader('X-Requested-With', 'SentinelArc');
+    xhr.setRequestHeader('X-Requested-With', 'TrojanScan-AI');
     xhr.upload.onprogress = e => { if (e.lengthComputable) onProgress('upload', e.loaded / e.total); };
     xhr.upload.onload = () => onProgress('analyse', 1);
     xhr.onerror = () => reject(new ApiError('Network error during upload. Check that the server is running.', 0, 'network'));

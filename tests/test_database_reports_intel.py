@@ -55,7 +55,7 @@ def test_indicators_stored_and_cascade_deleted(admin_client, app):
     sid = upload(admin_client, "a.exe", b"MZ" + b"\x00" * 300).get_json()["id"]
     db = sqlite3.connect(app.config["DATABASE_PATH"])
     assert db.execute("SELECT COUNT(*) FROM scan_indicators WHERE scan_id=?", (sid,)).fetchone()[0] >= 1
-    admin_client.delete(f"/api/scans/{sid}", headers={"X-Requested-With": "SentinelArc"})
+    admin_client.delete(f"/api/scans/{sid}", headers={"X-Requested-With": "TrojanScan-AI"})
     assert db.execute("SELECT COUNT(*) FROM scan_indicators WHERE scan_id=?", (sid,)).fetchone()[0] == 0
 
 
